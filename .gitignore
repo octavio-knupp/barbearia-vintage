@@ -1,0 +1,25 @@
+# Dependências
+node_modules/
+
+# Next.js e TypeScript
+/.next/
+/out/
+/next-env.d.ts
+*.tsbuildinfo
+
+# Testes e análise local
+/coverage/
+.eslintcache
+
+# Variáveis locais e segredos
+.env*
+!.env.example
+
+# Configuração local de hospedagem
+/.netlify/
+/.vercel/
+
+# Logs e arquivos do sistema
+*.log
+.DS_Store
+Thumbs.db
