@@ -1,14 +1,11 @@
 import { makeWhatsAppLink } from "./whatsapp";
 
 export const BRAND = {
-  name: "LG Barber",
-  barber: "Luan Guilherme",
-  subtitle: "Tradição e estilo em cada corte.",
-  footerSlogan: "Um bom corte. Um novo estilo.",
-  logo: "/lg-barber-logo.png",
-  portrait: "/images/luan-guilherme.jpg",
-  biography: "Na LG Barber, cada atendimento é pensado para valorizar o seu estilo. Conheça o profissional e encontre o melhor horário para seu próximo corte.",
+  name: "Barbearia",
+  history: "A tradição da barbearia começa na cadeira: uma boa conversa, um corte feito com cuidado e atenção aos detalhes. É esse jeito de atender que inspira nosso trabalho, do corte clássico ao acabamento da barba.",
   address: "",
+  mapEmbedUrl: "",
+  mapCoordinates: "",
   instagramUrl: "",
   catalogConfirmed: false,
 };
@@ -21,6 +18,7 @@ export const SERVICES = [
 ] as const;
 
 export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_BARBER_WHATSAPP || "";
+export const IS_DEMO = !WHATSAPP_NUMBER;
 export const formatBRL = (value: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
 export function formatDateBR(date: string) {
   const [year, month, day] = date.split("-");

@@ -1,5 +1,5 @@
 {
-  "name": "lg-barber",
+  "name": "barbearia-template",
   "version": "0.1.0",
   "private": true,
   "scripts": {"dev": "next dev", "build": "next build", "start": "next start", "lint": "eslint .", "typecheck": "tsc --noEmit", "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types --test tests/booking.test.mjs"},

@@ -2,7 +2,7 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Rye&display=swap");
 
 /* =========================
-   LG BARBER - CORES
+   CORES DA BARBEARIA
 ========================= */
 
 :root {
@@ -181,14 +181,119 @@ p {
 ========================= */
 
 .brand-emblem {
-  width: min(100%, 360px);
-  margin: 5px auto 12px;
+  position: relative;
+  width: min(100%, 390px);
+  margin: 5px auto 18px;
+  container-type: inline-size;
+  filter: drop-shadow(0 9px 9px #0008);
 }
 
-.brand-emblem img {
+.emblem-sign {
   display: block;
   width: 100%;
-  height: auto;
+  overflow: visible;
+}
+
+.emblem-name {
+  fill: #fff4dd;
+  stroke: #7f1b21;
+  stroke-width: 2;
+  paint-order: stroke fill;
+  filter: drop-shadow(2px 4px 0 #87141b);
+  font: 62px "Rye", Georgia, serif;
+}
+
+.emblem-ribbon-label {
+  fill: var(--cream);
+  font: 800 16px "DM Sans", sans-serif;
+  letter-spacing: 3px;
+}
+
+.emblem-pole {
+  --stripe-height: 9cqw;
+  position: absolute;
+  top: 39%;
+  width: 8%;
+  height: 36%;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #dac5a8;
+  border-block: 1.4cqw solid #d4bd9d;
+  border-radius: 40% / 13%;
+  box-shadow: 0 2px 4px #000c, inset 0 0 2px #fff7;
+}
+
+.emblem-pole::before,
+.emblem-pole::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.emblem-pole::before {
+  top: calc(-1 * var(--stripe-height) - 4cqw);
+  bottom: -4cqw;
+  background: repeating-linear-gradient(
+    to bottom,
+    #bb1725 0 2.25cqw,
+    #f5f1e8 2.25cqw 4.5cqw,
+    #224e89 4.5cqw 6.75cqw,
+    #f5f1e8 6.75cqw var(--stripe-height)
+  );
+  transform: skewY(-34deg);
+}
+
+.emblem-pole::after {
+  background: linear-gradient(90deg, #050b15b3, transparent 25%, #ffffff55 43%, transparent 58%, #050b15c9);
+}
+
+.emblem-pole--center {
+  inset: 3% auto auto 44.5%;
+  width: 11%;
+  height: 35%;
+  border-block-width: 2cqw;
+}
+
+.emblem-pole--left {
+  left: 5%;
+}
+
+.emblem-pole--right {
+  right: 5%;
+}
+
+.emblem-scissors {
+  position: absolute;
+  top: 77%;
+  left: 45.4%;
+  width: 9.2%;
+  height: 14%;
+  color: var(--cream);
+  transform: rotate(-90deg);
+}
+
+@keyframes emblem-pole-turn {
+  to { transform: translateY(var(--stripe-height)) skewY(-34deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .emblem-pole::before {
+    animation: emblem-pole-turn 1.7s linear infinite;
+  }
+}
+
+.history {
+  background: #dcc9aa;
+  color: #172339;
+}
+
+.history .section-top em {
+  color: #ac242c;
+}
+
+.history > p {
+  margin-bottom: 0;
+  line-height: 1.75;
 }
 
 /* =========================
@@ -202,11 +307,6 @@ p {
   color: #f07e79;
   margin: 0 0 12px;
   text-transform: uppercase;
-}
-
-.hero .eyebrow {
-  font-size: 9px;
-  color: #d6bfb0;
 }
 
 .hero h1 {
@@ -317,144 +417,10 @@ p {
   line-height: 1.7;
 }
 
-/* =========================
-   SOBRE O BARBEIRO
-========================= */
-
-.about {
-  background: #dcc9aa;
-  color: #172339;
-}
-
-.about .eyebrow {
-  color: #ae2c31;
-}
-
-.about .section-top em {
-  color: #ac242c;
-}
-
-/* FOTO DO LUAN */
-
-.about-photo {
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-  border-radius: 16px;
-}
-
-.about-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-.about-photo span {
-  font-family: "Rye", Georgia, serif;
-  font-size: 56px;
-}
-
-.about-photo p {
-  color: #c1a9a3;
-  font-size: 11px;
-  margin: 8px 0 0;
-  text-align: center;
-}
-
-.about h3 {
-  font-family: Georgia, serif;
-  font-size: 24px;
-  margin: 0 0 9px;
-}
-
-.about > p {
-  font-size: 14px;
-  line-height: 1.8;
-  color: #374459;
-}
-
-/* ANOTAÇÕES PROVISÓRIAS */
-
-.editable-note {
-  border-left: 2px solid #cb5660;
-  padding: 10px 12px;
-  font-size: 11px !important;
-  color: #a8918c !important;
-  background: rgba(130, 95, 98, 0.06);
-  line-height: 1.6 !important;
-  margin-top: 20px;
-}
-
-/* =========================
-   SERVIÇOS - ESTILOS
-========================= */
-
-.services-home {
-  background: var(--navy);
-}
-
-.service-stack {
-  border-top: 1px solid var(--line);
-}
-
-.service-line {
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  padding: 23px 0;
-  width: 100%;
-  color: inherit;
-
-  display: flex;
-  align-items: center;
-  gap: 11px;
-
-  background: transparent;
-  text-align: left;
-}
-
 .service-number {
   font-family: Georgia, serif;
   color: #da6b6e;
   font-size: 13px;
-}
-
-.service-name {
-  flex: 1;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.service-name small {
-  display: block;
-  font-size: 10px;
-  font-weight: 400;
-  color: #a2b1c3;
-  margin-top: 6px;
-}
-
-.service-price {
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.service-line svg {
-  color: #d76b70;
-}
-
-.text-link {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  color: #f3dad5;
-  background: none;
-  border: 0;
-
-  font-size: 11px;
-  letter-spacing: 1px;
-  font-weight: 800;
-  margin-top: 25px;
 }
 
 /* =========================
@@ -531,25 +497,23 @@ p {
   color-scheme: dark;
 }
 
+@media (pointer: coarse) {
+  .booking-form input[type="date"] {
+    max-width: 100%;
+    appearance: none;
+  }
+
+  .booking-form input[type="date"]::-webkit-date-and-time-value {
+    text-align: left;
+  }
+}
+
 .booking-form select option {
   background: #152846;
 }
 
 .booking-form input::placeholder {
   color: #8d9bae;
-}
-
-.field-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.field-row > div {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
 }
 
 /* =========================
@@ -781,13 +745,6 @@ p {
   font-size: 20px;
 }
 
-.footer > span {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #f16f75;
-  margin-top: 8px;
-}
-
 .footer p {
   color: #aebdcb;
   font-size: 12px;
@@ -908,35 +865,6 @@ p {
   pointer-events: none;
 }
 
-/* =========================
-   INDICAÇÃO DESKTOP
-========================= */
-
-.desktop-caption {
-  position: fixed;
-  right: 18px;
-  bottom: 35px;
-
-  color: #6b798d;
-  display: none;
-  align-items: center;
-  gap: 5px;
-
-  font-size: 11px;
-  letter-spacing: 2px;
-  writing-mode: vertical-rl;
-}
-
-/* =========================
-   RESPONSIVIDADE
-========================= */
-
-@media (min-width: 850px) {
-  .desktop-caption {
-    display: flex;
-  }
-}
-
 @media (max-width: 360px) {
   .hero-inner {
     padding-left: 15px;
@@ -1024,8 +952,7 @@ p {
     --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .brand-emblem,
-  .hero-inner > :is(.eyebrow, h1, .ornament, .hero-copy, .primary-btn),
+  .hero-inner > :is(h1, .ornament, .hero-copy, .primary-btn),
   .main-content > .section > .section-top,
   .services-page .service-card,
   .profile-card,
@@ -1033,7 +960,7 @@ p {
     animation: barber-enter var(--motion-enter) var(--motion-ease) both;
   }
 
-  .hero-inner > :is(.eyebrow, h1, .ornament),
+  .hero-inner > :is(h1, .ornament),
   .profile-card,
   .services-page .service-card:nth-of-type(1) {
     animation-delay: 90ms;
@@ -1108,7 +1035,7 @@ p {
   to { transform: translateY(0) scale(1); }
 }
 
-@keyframes barber-photo-reveal {
+@keyframes barber-section-reveal {
   from { opacity: 0.48; transform: translateY(28px) scale(0.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
@@ -1121,91 +1048,14 @@ p {
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .about-photo,
     .closing > .primary-btn {
-      animation: barber-photo-reveal linear both;
+      animation: barber-section-reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 90%;
     }
   }
 }
 
-/* As listras giram dentro dos três tubos do letreiro. */
-.brand-emblem {
-  position: relative;
-  container-type: inline-size;
-}
-
-.logo-pole {
-  display: none;
-}
-
-@keyframes barber-pole-spin {
-  to { transform: translateY(var(--pole-cycle)); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .logo-pole {
-    --pole-cycle: 9.6cqw;
-    display: block;
-    position: absolute;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  .logo-pole::before,
-  .logo-pole::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
-
-  .logo-pole::before {
-    top: calc(-1 * var(--pole-cycle));
-    background: repeating-linear-gradient(
-      135deg,
-      #bb1725 0 1.7cqw,
-      #f5f1e8 1.7cqw 3.4cqw,
-      #173666 3.4cqw 5.1cqw,
-      #f5f1e8 5.1cqw calc(var(--pole-cycle) * 0.70710678)
-    );
-    animation: barber-pole-spin 2.1s linear infinite;
-  }
-
-  .logo-pole::after {
-    background: linear-gradient(
-      90deg,
-      #091123ae,
-      transparent 28%,
-      #ffffff35 43%,
-      transparent 61%,
-      #050b18c4
-    );
-  }
-
-  .logo-pole--left {
-    inset: 38.67% auto auto 4.30%;
-    width: 7.03%;
-    height: 35.94%;
-    clip-path: polygon(7.41% 17.39%, 9.26% 12.50%, 22.22% 8.70%, 44.44% 6.52%, 70.37% 4.89%, 94.44% 1.63%, 96.30% 10.33%, 92.59% 30.98%, 90.74% 53.26%, 88.89% 77.17%, 87.04% 97.83%, 59.26% 96.20%, 35.19% 93.48%, 16.67% 89.13%, 7.41% 84.24%, 3.70% 78.80%);
-    mask-image: radial-gradient(circle at 11.11% 48.37%, transparent 0 1.53cqw, #000 1.8cqw);
-  }
-
-  .logo-pole--center {
-    inset: 15.63% auto auto 45.57%;
-    width: 8.72%;
-    height: 19.92%;
-    clip-path: polygon(4.48% 18.63%, 13.43% 10.78%, 23.88% 5.88%, 40.30% 3.92%, 59.70% 3.92%, 77.61% 6.86%, 92.54% 12.75%, 95.52% 22.55%, 94.03% 93.14%, 80.60% 96.08%, 61.19% 95.10%, 37.31% 96.08%, 16.42% 96.08%, 4.48% 98.04%);
-  }
-
-  .logo-pole--right {
-    inset: 38.67% auto auto 88.41%;
-    width: 7.16%;
-    height: 35.94%;
-    clip-path: polygon(3.64% 1.09%, 30.91% 4.89%, 58.18% 7.07%, 78.18% 10.87%, 89.09% 15.76%, 96.36% 22.28%, 96.36% 77.72%, 90.91% 84.78%, 74.55% 90.76%, 52.73% 94.57%, 16.36% 97.83%, 16.36% 85.33%, 12.73% 73.37%, 14.55% 61.41%, 12.73% 44.02%, 9.09% 29.89%, 9.09% 14.13%);
-    mask-image: radial-gradient(circle at 87.27% 48.91%, transparent 0 1.53cqw, #000 1.8cqw);
-  }
-}
 /* Ornamentos dos cabeçalhos de agendamento e serviços. */
 .section-eyebrow {
   display: inline-block;
@@ -1304,4 +1154,41 @@ p {
   .section-ornament--scissors::after {
     animation: barber-snip-mark 850ms var(--motion-ease) 180ms 2;
   }
+}
+
+/* Localização na home */
+.location-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.location-address svg {
+  flex: none;
+  color: var(--beige);
+}
+
+.location-map {
+  display: block;
+  width: 100%;
+  height: clamp(230px, 65vw, 300px);
+  margin-top: 20px;
+  border: 1px solid #3a4960;
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.location-directions {
+  margin-top: 16px;
+  text-decoration: none;
+}
+
+.location-directions:focus-visible {
+  outline: 2px solid #ff7b7b;
+  outline-offset: 3px;
+}
+
+.booking-preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

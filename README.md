@@ -1,14 +1,10 @@
-<div align="center">
-  <img src="public/lg-barber-logo.png" alt="LG Barber — Luan Guilherme" width="300" />
+# Site para barbearia
 
-  <h1>LG Barber</h1>
-  <p>Site da barbearia de Luan Guilherme com solicitação de horários pelo WhatsApp.</p>
-  <p><strong>Next.js · TypeScript · CSS</strong></p>
-</div>
+Modelo responsivo de portfólio e pronta entrega com catálogo e formulário de solicitação de horários.
 
 ## Como funciona
 
-**Escolher serviço → sugerir data e horário → enviar pelo WhatsApp → aguardar a confirmação do Luan**
+Na demonstração, escolha um serviço, uma data e um horário para visualizar a mensagem que seria enviada. Com o WhatsApp oficial configurado, o formulário abre a conversa com a mensagem pronta.
 
 O formulário usa o fuso de São Paulo (`America/Sao_Paulo`), impede a escolha de horários passados e abre o WhatsApp com a mensagem pronta. Também oferece um link alternativo para abrir a conversa manualmente.
 
@@ -36,7 +32,7 @@ Abra [localhost:3000](http://localhost:3000) ou o endereço exibido no terminal.
 
 | Variável | Como configurar |
 | --- | --- |
-| `NEXT_PUBLIC_BARBER_WHATSAPP` | Número oficial em dígitos, com `55`, DDD e telefone. É um contato público e a build de produção exige um valor no formato válido. |
+| `NEXT_PUBLIC_BARBER_WHATSAPP` | Número oficial em dígitos, com `55`, DDD e telefone. Deixe vazio para usar o modo demonstrativo, inclusive em produção. |
 | `SITE_URL` | Endereço público em HTTPS, sem caminho, parâmetros ou fragmento. Pode ficar vazio em desenvolvimento e em prévias. Sem uma origem válida, o site fica com `noindex` e o sitemap fica vazio. |
 
 Reinicie o servidor de desenvolvimento após editar `.env.local`. Em produção, uma mudança no WhatsApp exige uma nova build.
@@ -45,12 +41,18 @@ Reinicie o servidor de desenvolvimento após editar `.env.local`. Em produção,
 
 | Arquivo | Responsabilidade |
 | --- | --- |
-| [`lib/config.ts`](lib/config.ts) | Marca, contatos, apresentação, serviços e preços |
+| [`lib/config.ts`](lib/config.ts) | Nome, história, endereço, redes sociais, serviços e preços |
 | [`lib/booking.ts`](lib/booking.ts) | Fuso, datas válidas, dias de fechamento e horários sugeridos |
 | [`components/barber-app.tsx`](components/barber-app.tsx) | Interface, navegação e formulário de solicitação |
 | [`app/globals.css`](app/globals.css) | Identidade visual, responsividade e animações |
 | [`lib/whatsapp.ts`](lib/whatsapp.ts) | Validação do número e geração do link |
 | [`tests/booking.test.mjs`](tests/booking.test.mjs) | Testes automatizados de agendamento e WhatsApp |
+
+### Mapa da barbearia
+
+Preencha `BRAND.address` com o endereço completo em [`lib/config.ts`](lib/config.ts). No Google Maps, abra o ponto correto e vá em **Compartilhar → Incorporar um mapa → Copiar HTML**. Cole apenas a URL do atributo `src` em `BRAND.mapEmbedUrl` e atualize `BRAND.mapCoordinates` com as coordenadas do novo ponto, ou deixe esse campo vazio para traçar a rota pelo endereço.
+
+Com o endereço preenchido, a home exibe a opção de traçar rota. Com a URL de incorporação, também exibe o mapa.
 
 ## Verificar antes de publicar
 
@@ -62,12 +64,12 @@ npm audit
 npm run build
 ```
 
-Depois da build, `npm start` serve a versão de produção localmente. No navegador, percorra **Serviços → Agendar → WhatsApp** em desktop e celular. Confira a pré-seleção do serviço, o bloqueio de horários passados, o link alternativo e a mensagem pronta. Use dados fictícios e encerre o teste antes de tocar em **Enviar**.
+Depois da build, `npm start` serve a versão de produção localmente. No navegador, percorra **Serviços → Agendar** em desktop e celular. Na demonstração, confira a prévia da mensagem. Com o contato oficial configurado, teste o encaminhamento ao WhatsApp. Confira a pré-seleção do serviço, o bloqueio de horários passados, o link alternativo e a mensagem pronta. Use dados fictícios e encerre o teste antes de tocar em **Enviar**.
 
 ### Checklist de publicação
 
-- [ ] Confirmar com o Luan o WhatsApp oficial, o catálogo, os valores, as durações e o expediente, incluindo pausas e folgas.
-- [ ] Validar endereço, Instagram, apresentação e autorização de uso da foto. Ativar `catalogConfirmed` somente após confirmar preços e durações.
+- [ ] Confirmar com a nova barbearia o WhatsApp oficial, o catálogo, os valores, as durações e o expediente, incluindo pausas e folgas.
+- [ ] Definir a marca e validar endereço e Instagram. Ativar `catalogConfirmed` somente após confirmar preços e durações.
 - [ ] Configurar o WhatsApp na hospedagem e validar uma prévia com `SITE_URL` vazio.
 - [ ] Configurar `SITE_URL` com o endereço definitivo e verificar as quatro páginas, os links canônicos, `/robots.txt`, `/sitemap.xml` e o favicon.
 - [ ] Repetir o fluxo de agendamento no Safari de um iPhone e guardar a última versão funcional para eventual reversão.

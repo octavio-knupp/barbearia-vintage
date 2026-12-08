@@ -8,7 +8,7 @@ const origin = getSiteOrigin();
 export const metadata: Metadata = {
   metadataBase: origin,
   title: {
-    default: `${BRAND.name} | ${BRAND.barber}`,
+    default: `${BRAND.name} | Cortes e agendamento`,
     template: `%s | ${BRAND.name}`,
   },
   description: `Conheça a ${BRAND.name}, escolha seu serviço e solicite um horário pelo WhatsApp.`,

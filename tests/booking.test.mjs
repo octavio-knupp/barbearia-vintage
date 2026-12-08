@@ -23,6 +23,14 @@ test("expira o horário no minuto de início e revalida na hora do envio", () =>
   assert.equal(isBookableSlot("2026-11-24", "09:45", new Date("2026-11-24T12:01:00Z")), true);
 });
 
+test("mostra todos os horários ao escolher uma sexta-feira futura", () => {
+  const now = new Date("2026-11-26T19:12:00Z");
+  assert.deepEqual(getAvailableBookingSlots("2026-11-27", now), [
+    "09:00", "09:45", "10:30", "11:15", "13:30",
+    "14:15", "15:00", "15:45", "16:30", "17:15",
+  ]);
+});
+
 test("rejeita domingos, datas passadas e datas fora da janela", () => {
   for (const date of ["2026-11-22", "2026-11-23", "2026-11-29", "2027-01-25"]) {
     assert.deepEqual(getAvailableBookingSlots(date, beforeOpening), []);

@@ -4,8 +4,8 @@ import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
   "/",
-  { absolute: `${BRAND.name} | ${BRAND.barber}` },
-  `Conheça a barbearia de ${BRAND.barber}, consulte os serviços e solicite um horário pelo WhatsApp.`
+  { absolute: `${BRAND.name} | Cortes e agendamento` },
+  "Consulte os serviços e escolha um horário para seu próximo corte."
 );
 
 export default function HomePage() {

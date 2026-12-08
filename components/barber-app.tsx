@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { BarberEmblem } from "./barber-emblem";
 import { useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -10,8 +10,6 @@ import {
   ArrowRight,
   CalendarDays,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Clock3,
   House,
   MapPin,
@@ -20,11 +18,11 @@ import {
   ShieldCheck,
   UserRound,
   Instagram,
-  Phone,
 } from "lucide-react";
 
 import {
   BRAND,
+  IS_DEMO,
   SERVICES,
   formatServicePrice,
   formatDateBR,
@@ -80,6 +78,7 @@ export function BarberApp({ initialServiceId }: { initialServiceId?: string } = 
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [time, setTime] = useState("");
   const [name, setName] = useState("");
+  const [demoMessage, setDemoMessage] = useState("");
   const [fallbackLink, setFallbackLink] = useState<string | null>(null);
   const [validation, setValidation] = useState("");
   const clock = useSyncExternalStore(subscribeToClock, getClockMinute, getServerClock);
@@ -89,7 +88,16 @@ export function BarberApp({ initialServiceId }: { initialServiceId?: string } = 
   const availableSlots = tab === "agendar" && now ? getAvailableBookingSlots(date, now) : [];
   const service = SERVICES.find((item) => item.id === serviceId) ?? SERVICES[0];
 
+  function updateBookingDate(event: React.FormEvent<HTMLInputElement>) {
+    const nextDate = event.currentTarget.value;
+    if (nextDate === date) return;
+    setSelectedDate(nextDate);
+    setTime("");
+    clearFeedback();
+  }
+
   function clearFeedback() {
+    setDemoMessage("");
     setValidation("");
     setFallbackLink(null);
   }
@@ -122,13 +130,18 @@ export function BarberApp({ initialServiceId }: { initialServiceId?: string } = 
     }
 
     const msg =
-      `Olá, Luan! 💈 Gostaria de solicitar um agendamento na LG Barber.\n\n` +
+      `Olá! 💈 Gostaria de solicitar um agendamento na ${BRAND.name}.\n\n` +
       `👤 Nome: ${name.trim()}\n` +
       `✂️ Serviço: ${service.name}\n` +
       `💰 Valor informado: ${formatServicePrice(service.price)}\n` +
       `📅 Data: ${formatDateBR(date)}\n` +
       `🕒 Horário desejado: ${time}\n\n` +
       `Esse horário está disponível? Aguardo sua confirmação!`;
+
+    if (IS_DEMO) {
+      setDemoMessage(msg);
+      return;
+    }
 
     const link = getWhatsAppLink(msg);
 
@@ -161,22 +174,8 @@ export function BarberApp({ initialServiceId }: { initialServiceId?: string } = 
               <div className="hero-light" />
 
               <div className="hero-inner">
-                <div className="brand-emblem">
-                  <Image
-                    src={BRAND.logo}
-                    alt="Logo vintage LG Barber — Luan Guilherme"
-                    width={768}
-                    height={512}
-                    priority
-                  />
-                  <span className="logo-pole logo-pole--left" aria-hidden="true" />
-                  <span className="logo-pole logo-pole--center" aria-hidden="true" />
-                  <span className="logo-pole logo-pole--right" aria-hidden="true" />
-                </div>
-
-                <p className="eyebrow">
-                  BARBEARIA {BRAND.barber.toUpperCase()}
-                </p>
+                <BarberEmblem name={BRAND.name} />
+                {IS_DEMO && <p className="tiny-info">Site demonstrativo</p>}
 
                 <h1>
                   Tradição e estilo
@@ -213,35 +212,45 @@ export function BarberApp({ initialServiceId }: { initialServiceId?: string } = 
               </div>
             </section>
 
-            {/* SOBRE O BARBEIRO */}
-
-            <section className="section about" id="sobre">
+            <section className="section history" aria-labelledby="history-title">
               <div className="section-top">
-                <span className="eyebrow">
-                  QUEM ESTÁ POR TRÁS DO CORTE
-                </span>
-
-                <h2>
-                  Conheça o <em>barbeiro</em>
-                </h2>
+                <h2 id="history-title">Nossa <em>história</em></h2>
               </div>
-
-              <div className="about-photo">
-                <Image
-                  src={BRAND.portrait}
-                  alt={`${BRAND.barber} - Barbeiro da ${BRAND.name}`}
-                  width={2268}
-                  height={3024}
-                  sizes="(max-width: 520px) 90vw, 460px"
-                />
-              </div>
-
-              <h3>{BRAND.barber}</h3>
-
-              <p>{BRAND.biography}</p>
+              <p>{BRAND.history}</p>
             </section>
 
-            {/* CHAMADA FINAL */}
+            {BRAND.address && (
+              <section className="section location" aria-labelledby="location-title">
+                <div className="section-top">
+                  <h2 id="location-title">Como <em>chegar</em></h2>
+                  <p className="location-address">
+                    <MapPin size={18} aria-hidden="true" />
+                    {BRAND.address}
+                  </p>
+                </div>
+                {BRAND.mapEmbedUrl && (
+                  <iframe
+                    className="location-map"
+                    src={BRAND.mapEmbedUrl}
+                    title={`Mapa da ${BRAND.name}`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    allowFullScreen
+                  />
+                )}
+                <a
+                  className="primary-btn location-directions"
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(BRAND.mapCoordinates || BRAND.address)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Traçar rota no Google Maps (abre em nova aba)"
+                >
+                  <MapPin size={19} aria-hidden="true" />
+                  TRAÇAR ROTA
+                  <ArrowRight size={17} aria-hidden="true" />
+                </a>
+              </section>
+            )}
 
             <section className="section closing">
               <Scissors size={30} />
@@ -253,8 +262,7 @@ export function BarberApp({ initialServiceId }: { initialServiceId?: string } = 
               </h2>
 
               <p>
-                Escolha seu horário e converse diretamente
-                com o Luan pelo WhatsApp.
+                {IS_DEMO ? "Experimente o formulário de agendamento." : "Escolha seu horário e converse com a barbearia pelo WhatsApp."}
               </p>
 
               <button
@@ -288,8 +296,8 @@ export function BarberApp({ initialServiceId }: { initialServiceId?: string } = 
               </h1>
 
               <p>
-                Escolha o serviço, a data e o horário desejado.
-                Ao final, abra o WhatsApp com sua mensagem pronta.
+                Escolha o serviço, a data e o horário desejado.{" "}
+                {IS_DEMO ? "Ao final, veja uma prévia da mensagem de agendamento." : "Ao final, abra o WhatsApp com sua mensagem pronta."}
               </p>
             </div>
 
@@ -330,11 +338,9 @@ export function BarberApp({ initialServiceId }: { initialServiceId?: string } = 
                 min={bookingWindow?.today}
                 max={bookingWindow?.maxDate}
                 value={date}
-                onChange={(e) => {
-                  setSelectedDate(e.target.value);
-                  setTime("");
-                  clearFeedback();
-                }}
+                disabled={!bookingWindow}
+                onInput={updateBookingDate}
+                onChange={updateBookingDate}
                 required
               />
 
@@ -362,8 +368,9 @@ export function BarberApp({ initialServiceId }: { initialServiceId?: string } = 
                     ))
                   ) : (
                     <p className="slot-note">
-                      Sem horários sugeridos para esta data.
-                      Selecione outro dia.
+                      {!bookingWindow && "Carregando horários…"}
+                    {bookingWindow && (date ? "Sem horários sugeridos para esta data." : "Escolha uma data para ver os horários.")}
+                      {date && " Selecione outro dia."}
                     </p>
                   )}
                 </div>
@@ -415,11 +422,17 @@ export function BarberApp({ initialServiceId }: { initialServiceId?: string } = 
                 type="submit"
               >
                 <MessageCircle size={21} />
-                CONTINUAR NO WHATSAPP
+                {IS_DEMO ? "PRÉVIA DA MENSAGEM" : "CONTINUAR NO WHATSAPP"}
                 <ArrowRight size={18} />
               </button>
 
               <div className="booking-status" role="status">
+                {demoMessage && (
+                  <div className="form-success">
+                    <strong>Simulação de agendamento</strong>
+                    <p className="booking-preview">{demoMessage}</p>
+                  </div>
+                )}
                 {fallbackLink && (
                   <p className="form-success">
                     Mensagem pronta para envio. Envie pelo WhatsApp e aguarde a confirmação.
@@ -444,18 +457,15 @@ export function BarberApp({ initialServiceId }: { initialServiceId?: string } = 
               <p className="small-disclaimer" id="booking-confirmation">
                 <ShieldCheck size={16} />
                 <span>
-                  O envio é feito por você, no WhatsApp.
-                  A solicitação{" "}
-                  <strong>
-                    depende da confirmação do barbeiro
-                  </strong>
-                  {" "}pelo WhatsApp.
+                  {IS_DEMO
+                    ? "Modo demonstrativo. Nenhuma solicitação é enviada."
+                    : "Envie a mensagem pelo WhatsApp e aguarde a confirmação da barbearia."}
                 </span>
               </p>
             </form>
 
             <p className="editable-note">
-              Os horários são sugestões. Consulte a disponibilidade pelo WhatsApp.
+              {IS_DEMO ? "Os horários exibidos são exemplos." : "Os horários são sugestões. Consulte a disponibilidade pelo WhatsApp."}
             </p>
           </section>
         )}
@@ -519,7 +529,7 @@ export function BarberApp({ initialServiceId }: { initialServiceId?: string } = 
             ))}
 
             <p className="editable-note">
-              Consulte valores e durações pelo WhatsApp.
+              {IS_DEMO ? "Valores e durações ilustrativos." : "Consulte valores e durações pelo WhatsApp."}
             </p>
           </section>
         )}
@@ -555,10 +565,9 @@ export function BarberApp({ initialServiceId }: { initialServiceId?: string } = 
               </h2>
 
               <p>
-                Escolha o serviço e envie a solicitação
-                diretamente para o WhatsApp da LG Barber.
-                Para consultar ou alterar um pedido, converse
-                com o Luan no mesmo chat.
+                {IS_DEMO
+                  ? "Escolha um serviço e simule um pedido de agendamento."
+                  : "Envie a solicitação pelo WhatsApp da barbearia. Para consultar ou alterar um pedido, use a mesma conversa."}
               </p>
 
               <button
@@ -581,22 +590,15 @@ export function BarberApp({ initialServiceId }: { initialServiceId?: string } = 
 
         <footer className="footer">
           <strong>{BRAND.name.toUpperCase()}</strong>
-          <span>{BRAND.barber.toUpperCase()}</span>
-
-          <p>{BRAND.footerSlogan}</p>
-
-          <p className="footer-icons">
-            <MapPin size={14} />
-            {BRAND.address || "Consulte o endereço pelo WhatsApp"}
-            <span>·</span>
-            <Phone size={14} />
-            Contato via WhatsApp
-          </p>
-
-          <div className="social-row">
-            <Instagram size={17} />
-            {BRAND.instagramUrl ? <a href={BRAND.instagramUrl}>Instagram</a> : "LG Barber"}
-          </div>
+          {BRAND.address && (
+            <p className="footer-icons"><MapPin size={14} />{BRAND.address}</p>
+          )}
+          {BRAND.instagramUrl && (
+            <div className="social-row">
+              <Instagram size={17} />
+              <a href={BRAND.instagramUrl}>Instagram</a>
+            </div>
+          )}
 
           <small>
             © {BRAND.name}
@@ -631,11 +633,6 @@ export function BarberApp({ initialServiceId }: { initialServiceId?: string } = 
         ))}
       </nav>
 
-      <div className="desktop-caption">
-        <ChevronLeft size={18} />
-        LG BARBER — MOBILE FIRST
-        <ChevronRight size={18} />
-      </div>
     </div>
   );
 }
