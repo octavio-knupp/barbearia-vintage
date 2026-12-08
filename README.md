@@ -2,6 +2,20 @@
 
 Modelo responsivo de portfólio e pronta entrega com catálogo e formulário de solicitação de horários.
 
+## Tecnologias utilizadas
+
+| Tecnologia | Como foi usada |
+| --- | --- |
+| **Next.js 16 (App Router)** | Organiza as páginas na pasta `app/`, gera os metadados e o sitemap e produz a build do site. |
+| **React 19** | Monta a interface em componentes e controla as interações do formulário, como a seleção de serviço, data e horário. |
+| **TypeScript** | Define os tipos dos serviços e dos dados do formulário e ajuda a verificar o código das regras de agendamento. |
+| **CSS e SVG** | O CSS define o layout responsivo, o movimento dos tubos do letreiro e o respeito à preferência por movimento reduzido. O SVG desenha o letreiro e o ícone do site. |
+| **Lucide React** | Fornece os ícones da navegação, do calendário e dos botões. |
+| **Node.js e npm** | Executam o projeto localmente, gerenciam as dependências e rodam os scripts de build e de verificação. |
+| **ESLint e `node:test`** | O ESLint analisa o código. Os testes do Node.js verificam as regras de datas e horários e a geração do link do WhatsApp. |
+
+O agendamento monta um link `wa.me` com a mensagem preenchida. Em modo demonstrativo, o site exibe essa mesma mensagem no formulário. Quando configurado, o mapa é incorporado do Google Maps. O projeto funciona sem banco de dados.
+
 ## Como funciona
 
 Na demonstração, escolha um serviço, uma data e um horário para visualizar a mensagem que seria enviada. Com o WhatsApp oficial configurado, o formulário abre a conversa com a mensagem pronta.
@@ -24,8 +38,8 @@ A interface é responsiva e tem animações inspiradas nos postes de barbearia, 
 Use **Node.js 22.18 ou superior** e npm. Abra o terminal na pasta que contém `package.json` e execute:
 
 ```powershell
-npm ci
-npm run dev
+npm.cmd ci
+npm.cmd run dev
 ```
 
 Abra [localhost:3000](http://localhost:3000) ou o endereço exibido no terminal. Para testar o encaminhamento ao WhatsApp, copie o [arquivo de exemplo](.env.example) para `.env.local` e preencha o número de atendimento. Se o arquivo já existir, edite-o diretamente.
@@ -57,14 +71,14 @@ Com o endereço preenchido, a home exibe a opção de traçar rota. Com a URL de
 ## Verificar antes de publicar
 
 ```powershell
-npm run lint
-npm run typecheck
-npm test
-npm audit
-npm run build
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd test
+npm.cmd audit
+npm.cmd run build
 ```
 
-Depois da build, `npm start` serve a versão de produção localmente. No navegador, percorra **Serviços → Agendar** em desktop e celular. Na demonstração, confira a prévia da mensagem. Com o contato oficial configurado, teste o encaminhamento ao WhatsApp. Confira a pré-seleção do serviço, o bloqueio de horários passados, o link alternativo e a mensagem pronta. Use dados fictícios e encerre o teste antes de tocar em **Enviar**.
+Depois da build, `npm.cmd start` serve a versão de produção localmente. No navegador, percorra **Serviços → Agendar** em desktop e celular. Na demonstração, confira a prévia da mensagem. Com o contato oficial configurado, teste o encaminhamento ao WhatsApp. Confira a pré-seleção do serviço, o bloqueio de horários passados, o link alternativo e a mensagem pronta. Use dados fictícios e encerre o teste antes de tocar em **Enviar**.
 
 ### Checklist de publicação
 
